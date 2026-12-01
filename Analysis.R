@@ -3,6 +3,7 @@ source("./R/Modeling.R")
 source("./R/Simulation.R")
 source("./R/poly_mirt_wrappers.R")
 library(Rcpp)
+library(clue)
 sourceCpp("./Rcpp/poly_mirt_rcpp.cpp")
 
 #####################################
@@ -40,7 +41,7 @@ df <- as.data.frame(t(sapply(1:(length(result_list)-1),
                              function(i) calSelect(result_list[[i]],
                                                    Data, N, K))))
 BIC_num <- which.min(df$BIC)
-Lambda_BIC <- ifelse(result_list[[BIC_num]]$A==0,0,1). # design matrix
+Lambda_BIC <- ifelse(result_list[[BIC_num]]$A==0,0,1) # design matrix
 
 result_BIC <- GRM_CHiMIRT(Y,Params,Lambda_BIC,K,
                           orthogonal=F,
